@@ -1,0 +1,14 @@
+<div class="filters" role="group" aria-label="Filtrar tarefas">
+  @for (option of options; track option.value) {
+    <button
+      mat-button
+      type="button"
+      class="filter-button"
+      [class.active]="currentFilter() === option.value"
+      [attr.aria-pressed]="currentFilter() === option.value"
+      (click)="filterChange.emit(option.value)"
+    >
+      {{ option.label }} ({{ getCount(option.value) }})
+    </button>
+  }
+</div>

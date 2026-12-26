@@ -1,71 +1,30 @@
-<div class="page-header">
-  <h2>Tasks</h2>
-  <p>Concluídas: {{ completedTasks }} / {{ tasks.length }}</p>
-</div>
+<div class="tasks-container">
+  <header class="page-header">
+    <h2>Tarefas</h2>
+    <p>Concluídas: {{ completedCount() }} / {{ totalCount() }}</p>
+  </header>
 
-<!-- FILTERS -->
-<div class="filters">
-  <button 
-    mat-button
-    [color]="currentFilter === 'all' ? 'primary' : undefined"
-    (click)="setFilter('all')"
-  >
-    Todas
-  </button>
+  <app-task-filters
+    [currentFilter]="currentFilter()"
+    [totalCount]="totalCount()"
+    [pendingCount]="pendingCount()"
+    [completedCount]="completedCount()"
+    (filterChange)="onFilterChange($event)"
+  />
 
-  <button 
-    mat-button
-    [color]="currentFilter === 'pending' ? 'primary' : undefined"
-    (click)="setFilter('pending')"
-  >
-    Pendentes
-  </button>
+  <app-task-form (taskAdded)="onAddTask($event)" />
 
-  <button
-    mat-button
-    [color]="currentFilter === 'completed' ? 'primary' : undefined"
-    (click)="setFilter('completed')"
-  >
-    Concluídas
-  </button>
-</div>
-
-<!-- ADD TASK -->
-<div class="add-task">
-  <mat-form-field appearance="outline" class="task-input">
-    <mat-label>Nova tarefa</mat-label>
-    <input matInput [(ngModel)]="newTaskTitle" />
-  </mat-form-field>
-
-  <button mat-raised-button color="primary" (click)="addTask()">
-    Adicionar
-  </button>
-</div>
-
-<!-- LIST -->
-<div class="task-list">
-  <mat-card 
-    *ngFor="let task of filteredTasks"
-    class="task-card"
-    [class.done]="task.done"
-  >
-    <div class="task-content">
-
-      <mat-checkbox
-        [checked]="task.done"
-        (change)="toggleTask(task.id)"
-      >
-        {{ task.title }}
-      </mat-checkbox>
-
-      <button
-        mat-icon-button
-        color="warn"
-        (click)="deleteTask(task.id)"
-      >
-        <mat-icon>delete</mat-icon>
-      </button>
-
+  @if (filteredTasks().length > 0) {
+    <div class="task-list">
+      @for (task of filteredTasks(); track task.id) {
+        <app-task-item
+          [task]="task"
+          (toggle)="onToggleTask($event)"
+          (remove)="onDeleteTask($event)"
+        />
+      }
     </div>
-  </mat-card>
+  } @else {
+    <p class="empty-state">{{ emptyMessage() }}</p>
+  }
 </div>

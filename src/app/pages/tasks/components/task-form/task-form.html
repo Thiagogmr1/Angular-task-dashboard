@@ -1,0 +1,21 @@
+<form class="add-task" (ngSubmit)="onSubmit()">
+  <mat-form-field appearance="outline" class="task-input" subscriptSizing="dynamic">
+    <mat-label>Nova tarefa</mat-label>
+    <input
+      matInput
+      name="taskTitle"
+      [ngModel]="title()"
+      (ngModelChange)="title.set($event)"
+      placeholder="O que precisa ser feito?"
+      autocomplete="off"
+    />
+  </mat-form-field>
+
+  <button
+    mat-flat-button
+    type="submit"
+    [disabled]="!title().trim()"
+  >
+    Adicionar
+  </button>
+</form>

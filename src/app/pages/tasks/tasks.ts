@@ -1,77 +1,65 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { MatCardModule } from '@angular/material/card';
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { TasksService } from '../../services/TasksService';
-import { Task } from '../../models/tasks';
-
-export type TaskFilter = 'all' | 'pending' | 'completed';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { TaskFilter } from '../../models/task.model';
+import { TasksService } from '../../services/tasks.service';
+import { TaskFiltersComponent } from './components/task-filters/task-filters';
+import { TaskFormComponent } from './components/task-form/task-form';
+import { TaskItemComponent } from './components/task-item/task-item';
 
 @Component({
   selector: 'app-tasks',
-  standalone: true,
-  imports: [
-    CommonModule,
-    FormsModule,
-    MatCardModule,
-    MatCheckboxModule,
-    MatInputModule,
-    MatButtonModule,
-    MatIconModule
-  ],
+  imports: [TaskFormComponent, TaskFiltersComponent, TaskItemComponent],
   templateUrl: './tasks.html',
-  styleUrls: ['./tasks.scss']
+  styleUrl: './tasks.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-
 export class Tasks {
-  tasks: Task[] = [];
-  newTaskTitle = '';
+  private readonly tasksService = inject(TasksService);
 
-  currentFilter: TaskFilter = 'all';
+  protected readonly currentFilter = signal<TaskFilter>('all');
 
-  constructor(private tasksService: TasksService) {
-    this.tasks = this.tasksService.getTasks();
-  }
+  protected readonly totalCount = this.tasksService.totalCount;
+  protected readonly completedCount = this.tasksService.completedCount;
+  protected readonly pendingCount = this.tasksService.pendingCount;
 
-  addTask(): void {
-    if (!this.newTaskTitle.trim()) return;
-    this.tasksService.addTask(this.newTaskTitle);
-    this.tasks = this.tasksService.getTasks();
-    this.newTaskTitle = '';
-  }
+  protected readonly filteredTasks = computed(() => {
+    const tasks = this.tasksService.tasks();
+    const filter = this.currentFilter();
 
-  deleteTask(id: number): void {
-    this.tasksService.deleteTask(id);
-    this.tasks = this.tasksService.getTasks();
-  }
-
-  setFilter(filter: TaskFilter): void {
-    this.currentFilter = filter;
-  }
-
-  get filteredTasks(): Task[] {
-    if (this.currentFilter === 'pending') {
-      return this.tasks.filter(task => !task.done);
+    if (filter === 'pending') {
+      return tasks.filter((task) => !task.done);
     }
 
-    if (this.currentFilter === 'completed') {
-      return this.tasks.filter(task => task.done);
+    if (filter === 'completed') {
+      return tasks.filter((task) => task.done);
     }
 
-    return this.tasks;
+    return tasks;
+  });
+
+  protected readonly emptyMessage = computed(() => {
+    switch (this.currentFilter()) {
+      case 'pending':
+        return 'Nenhuma tarefa pendente.';
+      case 'completed':
+        return 'Nenhuma tarefa concluída ainda.';
+      default:
+        return 'Nenhuma tarefa cadastrada. Adicione a primeira acima!';
+    }
+  });
+
+  protected onAddTask(title: string): void {
+    this.tasksService.addTask(title);
   }
 
-  toggleTask(id: number): void {
+  protected onToggleTask(id: number): void {
     this.tasksService.toggleTask(id);
-    this.tasks = this.tasksService.getTasks();
   }
 
+  protected onDeleteTask(id: number): void {
+    this.tasksService.deleteTask(id);
+  }
 
-  get completedTasks(): number {
-    return this.tasks.filter(task => task.done).length;
+  protected onFilterChange(filter: TaskFilter): void {
+    this.currentFilter.set(filter);
   }
 }

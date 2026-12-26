@@ -1,0 +1,23 @@
+.task-card {
+  padding: 12px 16px;
+}
+
+.task-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.task-card.done {
+  opacity: 0.6;
+}
+
+.task-card.done .task-label {
+  text-decoration: line-through;
+}
+
+.delete-button {
+  color: var(--mat-sys-error);
+  flex-shrink: 0;
+}

@@ -1,0 +1,17 @@
+.add-task {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.task-input {
+  flex: 1;
+}
+
+@media (max-width: 480px) {
+  .add-task {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

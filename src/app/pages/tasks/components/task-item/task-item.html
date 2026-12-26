@@ -1,0 +1,20 @@
+<mat-card class="task-card" [class.done]="task().done">
+  <div class="task-content">
+    <mat-checkbox
+      [checked]="task().done"
+      (change)="toggle.emit(task().id)"
+    >
+      <span class="task-label">{{ task().title }}</span>
+    </mat-checkbox>
+
+    <button
+      mat-icon-button
+      type="button"
+      class="delete-button"
+      [attr.aria-label]="'Excluir tarefa ' + task().title"
+      (click)="remove.emit(task().id)"
+    >
+      <mat-icon>delete</mat-icon>
+    </button>
+  </div>
+</mat-card>
