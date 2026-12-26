@@ -4,7 +4,10 @@
 }
 
 .sidenav {
+  --mat-sidenav-container-shape: 0px;
+  --mat-sidenav-container-divider-color: var(--app-border);
   width: 240px;
+  border-radius: 0;
   background-color: var(--app-surface);
   color: var(--app-text);
   border-right: 1px solid var(--app-border);
@@ -159,16 +162,12 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-gutter: stable;
+  overflow: hidden;
 }
 
 .toolbar {
   --mat-toolbar-standard-height: 56px;
   --mat-toolbar-mobile-height: 56px;
-  position: sticky;
-  top: 0;
   z-index: 10;
   flex: 0 0 56px;
   height: 56px;
@@ -209,8 +208,11 @@
 
 .content {
   padding: 24px 32px 40px;
-  flex: 1 0 auto;
+  flex: 1 1 auto;
+  min-height: 0;
   min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 @media (max-width: 768px) {
