@@ -36,7 +36,7 @@ export class LayoutComponent {
 
   protected readonly isMobile = toSignal(
     this.breakpointObserver.observe('(max-width: 768px)').pipe(map((result) => result.matches)),
-    { initialValue: false },
+    { initialValue: this.breakpointObserver.isMatched('(max-width: 768px)') },
   );
 
   protected closeIfMobile(): void {

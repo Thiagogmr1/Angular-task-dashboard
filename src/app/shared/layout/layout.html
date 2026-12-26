@@ -9,12 +9,10 @@
     <div class="sidenav-inner">
       <header class="sidenav-header">
         <div class="workspace">
-          <div class="workspace-icon" aria-hidden="true">
-            <mat-icon>task_alt</mat-icon>
-          </div>
+          <div class="workspace-icon" aria-hidden="true">TD</div>
 
           <div class="workspace-info">
-            <strong class="workspace-name">TaskFlow</strong>
+            <strong class="workspace-name">Task Dashboard</strong>
             <small class="workspace-subtitle">Workspace</small>
           </div>
         </div>
@@ -33,7 +31,7 @@
       </header>
 
       <nav class="nav-section" aria-label="Navegação principal">
-        <span class="nav-group-title">Menu</span>
+        <span class="nav-group-title">Navegação</span>
 
         <ul class="nav-list">
           <li>
@@ -56,7 +54,7 @@
               routerLinkActive="active-link"
               (click)="closeIfMobile()"
             >
-              <mat-icon class="nav-icon">check_circle</mat-icon>
+              <mat-icon class="nav-icon">check_box</mat-icon>
               <span class="nav-label">Tarefas</span>
               @if (tasksService.pendingCount() > 0) {
                 <span class="nav-badge" aria-label="Tarefas pendentes">
@@ -67,24 +65,6 @@
           </li>
         </ul>
       </nav>
-
-      <footer class="sidenav-footer">
-        <div class="mini-progress-card">
-          <div class="mini-progress-header">
-            <span class="mini-progress-title">Progresso geral</span>
-            <strong class="mini-progress-value">{{ tasksService.progress() }}%</strong>
-          </div>
-          <div class="mini-progress-track" role="presentation">
-            <div
-              class="mini-progress-fill"
-              [style.width.%]="tasksService.progress()"
-            ></div>
-          </div>
-          <span class="mini-progress-caption">
-            {{ tasksService.completedCount() }} de {{ tasksService.totalCount() }} concluídas
-          </span>
-        </div>
-      </footer>
     </div>
   </mat-sidenav>
 
@@ -103,9 +83,7 @@
         </button>
       }
 
-      <div class="toolbar-brand">
-        <h1 class="title">Task Dashboard</h1>
-      </div>
+      <h1 class="title">Gerenciamento de Tarefas</h1>
 
       <span class="spacer"></span>
 
@@ -113,7 +91,7 @@
         mat-icon-button
         type="button"
         class="theme-toggle"
-        [matTooltip]="theme.isDarkMode() ? 'Alternar para tema claro' : 'Alternar para tema escuro'"
+        [matTooltip]="theme.isDarkMode() ? 'Tema claro' : 'Tema escuro'"
         [attr.aria-label]="theme.isDarkMode() ? 'Ativar tema claro' : 'Ativar tema escuro'"
         (click)="toggleTheme()"
       >
