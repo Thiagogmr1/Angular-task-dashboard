@@ -1,23 +1,80 @@
 .task-card {
-  padding: 12px 16px;
-}
-
-.task-content {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
+  padding: 12px 16px;
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  box-shadow: var(--app-shadow-sm);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, opacity 160ms ease;
+
+  &:hover {
+    border-color: var(--app-border-strong);
+    box-shadow: var(--app-shadow-md);
+  }
+
+  &.done {
+    opacity: 0.72;
+
+    .task-label {
+      text-decoration: line-through;
+      color: var(--app-text-muted);
+    }
+  }
 }
 
-.task-card.done {
-  opacity: 0.6;
+.task-main {
+  flex: 1;
+  min-width: 0;
 }
 
-.task-card.done .task-label {
-  text-decoration: line-through;
+.task-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--app-text);
+  word-break: break-word;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.status-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--app-radius-pill);
+  background-color: var(--app-warning-soft);
+  color: var(--app-warning);
+
+  &.completed {
+    background-color: var(--app-success-soft);
+    color: var(--app-success);
+  }
 }
 
 .delete-button {
-  color: var(--mat-sys-error);
-  flex-shrink: 0;
+  color: var(--app-text-muted);
+  transition: background-color 150ms ease, color 150ms ease;
+
+  &:hover {
+    background-color: var(--app-danger-soft);
+    color: var(--app-danger);
+  }
+}
+
+@media (max-width: 480px) {
+  .task-card {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .status-pill {
+    display: none;
+  }
 }

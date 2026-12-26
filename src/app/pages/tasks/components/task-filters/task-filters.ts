@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { TaskFilter } from '../../../../models/task.model';
 
 interface FilterOption {
@@ -9,7 +8,6 @@ interface FilterOption {
 
 @Component({
   selector: 'app-task-filters',
-  imports: [MatButtonModule],
   templateUrl: './task-filters.html',
   styleUrl: './task-filters.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

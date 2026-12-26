@@ -1,20 +1,27 @@
-<mat-card class="task-card" [class.done]="task().done">
-  <div class="task-content">
+<article class="task-card" [class.done]="task().done">
+  <div class="task-main">
     <mat-checkbox
       [checked]="task().done"
       (change)="toggle.emit(task().id)"
     >
       <span class="task-label">{{ task().title }}</span>
     </mat-checkbox>
+  </div>
+
+  <div class="task-actions">
+    <span class="status-pill" [class.completed]="task().done">
+      {{ task().done ? 'Concluída' : 'Pendente' }}
+    </span>
 
     <button
       mat-icon-button
       type="button"
       class="delete-button"
+      matTooltip="Excluir tarefa"
       [attr.aria-label]="'Excluir tarefa ' + task().title"
       (click)="remove.emit(task().id)"
     >
-      <mat-icon>delete</mat-icon>
+      <mat-icon>delete_outline</mat-icon>
     </button>
   </div>
-</mat-card>
+</article>

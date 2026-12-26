@@ -1,18 +1,27 @@
 <div class="tasks-container">
   <header class="page-header">
-    <h2>Tarefas</h2>
-    <p>Concluídas: {{ completedCount() }} / {{ totalCount() }}</p>
+    <div>
+      <h2>Tarefas</h2>
+      <p>Organize, filtre e conclua suas atividades do dia</p>
+    </div>
+
+    <div class="summary-pill">
+      <mat-icon aria-hidden="true">task_alt</mat-icon>
+      <span>{{ completedCount() }} / {{ totalCount() }} concluídas ({{ progress() }}%)</span>
+    </div>
   </header>
 
-  <app-task-filters
-    [currentFilter]="currentFilter()"
-    [totalCount]="totalCount()"
-    [pendingCount]="pendingCount()"
-    [completedCount]="completedCount()"
-    (filterChange)="onFilterChange($event)"
-  />
-
   <app-task-form (taskAdded)="onAddTask($event)" />
+
+  <div class="toolbar-row">
+    <app-task-filters
+      [currentFilter]="currentFilter()"
+      [totalCount]="totalCount()"
+      [pendingCount]="pendingCount()"
+      [completedCount]="completedCount()"
+      (filterChange)="onFilterChange($event)"
+    />
+  </div>
 
   @if (filteredTasks().length > 0) {
     <div class="task-list">
@@ -25,6 +34,11 @@
       }
     </div>
   } @else {
-    <p class="empty-state">{{ emptyMessage() }}</p>
+    <div class="empty-state">
+      <div class="empty-icon" aria-hidden="true">
+        <mat-icon>inbox</mat-icon>
+      </div>
+      <p class="empty-text">{{ emptyMessage() }}</p>
+    </div>
   }
 </div>

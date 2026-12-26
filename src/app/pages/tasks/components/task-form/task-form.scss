@@ -1,17 +1,40 @@
-.add-task {
+.add-task-card {
   display: flex;
   gap: 12px;
   align-items: center;
-  margin-bottom: 24px;
+  padding: 16px;
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  box-shadow: var(--app-shadow-sm);
 }
 
 .task-input {
   flex: 1;
 }
 
-@media (max-width: 480px) {
-  .add-task {
+.submit-btn {
+  height: 48px;
+  padding: 0 20px;
+  border-radius: var(--app-radius-sm);
+  font-weight: 600;
+  background: var(--app-accent-gradient);
+  color: #ffffff;
+
+  &:disabled {
+    background: var(--app-surface-subtle);
+    color: var(--app-text-muted);
+  }
+}
+
+@media (max-width: 540px) {
+  .add-task-card {
     flex-direction: column;
     align-items: stretch;
+    padding: 14px;
+  }
+
+  .submit-btn {
+    height: 42px;
   }
 }
