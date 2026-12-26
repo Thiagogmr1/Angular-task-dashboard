@@ -5,4 +5,15 @@
     <p class="task-title">{{ task().title }}</p>
     <span class="task-status">Pendente</span>
   </div>
+
+  <button
+    mat-icon-button
+    type="button"
+    class="complete-btn"
+    matTooltip="Marcar como concluída"
+    [attr.aria-label]="'Concluir tarefa ' + task().title"
+    (click)="complete.emit(task().id)"
+  >
+    <mat-icon>check</mat-icon>
+  </button>
 </article>

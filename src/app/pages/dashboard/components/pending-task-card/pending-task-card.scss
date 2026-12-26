@@ -1,55 +1,76 @@
 .task-card {
   display: flex;
   align-items: center;
-  gap: 12px;
-  background: var(--mat-sys-surface-container-low);
-  color: var(--mat-sys-on-surface);
+  gap: 14px;
+  background-color: var(--app-surface);
+  color: var(--app-text);
   padding: 14px 16px;
-  border-radius: 12px;
-  border: 1px solid var(--mat-sys-outline-variant);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
+  border-radius: var(--app-radius-md);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow-sm);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 
-@media (hover: hover) {
-  .task-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--app-shadow-md);
+    border-color: var(--app-border-strong);
   }
 }
 
 .task-rank {
-  min-width: 32px;
-  height: 32px;
-  border-radius: 50%;
+  min-width: 34px;
+  height: 34px;
+  border-radius: var(--app-radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--mat-sys-primary);
-  color: var(--mat-sys-on-primary);
-  font-weight: 600;
-  font-size: 12px;
+  background: var(--app-accent-soft);
+  color: var(--app-accent);
+  font-family: var(--app-font-display);
+  font-weight: 700;
+  font-size: 13px;
   flex-shrink: 0;
 }
 
 .task-content {
   display: flex;
   flex-direction: column;
+  gap: 4px;
   min-width: 0;
+  flex: 1;
 }
 
 .task-title {
   margin: 0;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--app-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .task-status {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--mat-sys-tertiary);
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--app-radius-pill);
+  background-color: var(--app-warning-soft);
+  color: var(--app-warning);
+}
+
+.complete-btn {
+  color: var(--app-text-muted);
+  border: 1px solid var(--app-border);
+  flex-shrink: 0;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+
+  &:hover {
+    background-color: var(--app-success-soft);
+    border-color: var(--app-success);
+    color: var(--app-success);
+  }
 }
 
 @media (max-width: 480px) {
@@ -58,17 +79,9 @@
     gap: 10px;
   }
 
-  .task-title {
-    font-size: 13px;
-  }
-
-  .task-status {
-    font-size: 11px;
-  }
-
   .task-rank {
-    min-width: 28px;
-    height: 28px;
-    font-size: 11px;
+    min-width: 30px;
+    height: 30px;
+    font-size: 12px;
   }
 }
