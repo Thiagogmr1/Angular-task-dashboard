@@ -1,33 +1,32 @@
-<div class="page-header">
+<div class="dashboard-container">
+  <header class="page-header">
     <h2>Dashboard</h2>
     <p>Visão geral das tarefas</p>
-</div>
+  </header>
 
-<section class="section">
+  <section class="section">
     <h3>Progresso</h3>
 
     <div class="progress-container">
-        <mat-progress-bar mode="determinate" [value]="progress"></mat-progress-bar>
+      <mat-progress-bar mode="determinate" [value]="progress()" />
     </div>
 
-    <p class="progress-text">{{ progress }}% concluído</p>
-</section>
+    <p class="progress-text">
+      {{ progress() }}% concluído ({{ done() }} de {{ total() }} tarefas)
+    </p>
+  </section>
 
-<section class="section">
+  <section class="section">
     <h3>Próximas tarefas</h3>
 
-    <div class="top-tasks-container" *ngIf="top3pending.length; else empty">
-        <div class="task-card" *ngFor="let task of top3pending; let i = index">
-            <div class="task-rank">{{ i + 1 }}ª</div>
-
-            <div class="task-content">
-                <p class="task-title">{{ task.title }}</p>
-                <span class="task-status">Pendente</span>
-            </div>
-        </div>
-    </div>
-
-    <ng-template #empty>
-        <p>Nenhuma tarefa pendente 🎉</p>
-    </ng-template>
-</section>
+    @if (top3Pending().length > 0) {
+      <div class="top-tasks-container">
+        @for (task of top3Pending(); track task.id; let i = $index) {
+          <app-pending-task-card [task]="task" [rank]="i + 1" />
+        }
+      </div>
+    } @else {
+      <p class="empty-text">Nenhuma tarefa pendente 🎉</p>
+    }
+  </section>
+</div>

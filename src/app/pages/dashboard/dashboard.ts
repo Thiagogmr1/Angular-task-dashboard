@@ -1,42 +1,20 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { TasksService } from '../../services/TasksService';
-import { Task } from '../../models/tasks';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MatListModule } from '@angular/material/list';
+import { TasksService } from '../../services/tasks.service';
+import { PendingTaskCardComponent } from './components/pending-task-card/pending-task-card';
 
 @Component({
   selector: 'app-dashboard',
-  standalone: true,
+  imports: [MatProgressBarModule, PendingTaskCardComponent],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
-  imports: [CommonModule, MatProgressBarModule, MatListModule]
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Dashboard implements OnInit {
+export class Dashboard {
+  private readonly tasksService = inject(TasksService);
 
-  total = 0;
-  done = 0;
-  progress = 0;
-  top3pending: Task[] = [];
-
-  constructor(private tasksService: TasksService) { }
-
-  ngOnInit(): void {
-    this.calculateStats();
-  }
-
-  private calculateStats(): void {
-    const tasks = this.tasksService.getTasks();
-
-    this.total = tasks.length;
-    this.done = tasks.filter(t => t.done).length;
-
-    this.progress = this.total === 0
-      ? 0
-      : Math.round((this.done / this.total) * 100);
-
-    this.top3pending = tasks
-      .filter(t => !t.done)
-      .slice(0, 3);
-  }
+  protected readonly total = this.tasksService.totalCount;
+  protected readonly done = this.tasksService.completedCount;
+  protected readonly progress = this.tasksService.progress;
+  protected readonly top3Pending = this.tasksService.topPendingTasks;
 }

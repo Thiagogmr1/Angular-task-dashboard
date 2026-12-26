@@ -1,178 +1,66 @@
-/* =========================
-   LAYOUT
-========================= */
 .dashboard-container {
-    max-width: 880px;
-    margin: 0 auto;
-    width: 100%;
-    padding: 24px 16px;
+  max-width: 880px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 24px 16px;
 }
 
-/* =========================
-   HEADER
-========================= */
 .page-header {
-    margin-bottom: 35px;
-    padding-top: 20px;
+  margin-bottom: 35px;
+  padding-top: 8px;
 }
 
 .page-header h2 {
-    margin: 0;
-    font-size: 22px;
-    font-weight: 600;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
 }
 
 .page-header p {
-    margin: 4px 0 0;
-    font-size: 14px;
-    opacity: 0.6;
+  margin: 4px 0 0;
+  font-size: 14px;
+  opacity: 0.6;
 }
 
-/* =========================
-   SECTIONS
-========================= */
 .section {
-    margin-top: 40px;
+  margin-top: 32px;
 }
 
 .section h3 {
-    margin-bottom: 12px;
-    font-size: 16px;
-    font-weight: 600;
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
 }
 
-/* =========================
-   PROGRESS
-========================= */
 .progress-container {
-    margin: 16px 0 8px;
+  margin: 16px 0 8px;
 }
 
 .progress-text {
-    font-size: 13px;
-    opacity: 0.6;
+  font-size: 13px;
+  opacity: 0.7;
+  margin: 0;
 }
 
-/* =========================
-   TASK LIST
-========================= */
 .top-tasks-container {
-    display: grid;
-    gap: 12px;
+  display: grid;
+  gap: 12px;
 }
 
-/* =========================
-   TASK CARD
-========================= */
-.task-card {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    background: #ffffff;
-    padding: 14px 16px;
-    border-radius: 12px;
-
-    border: 1px solid rgba(0, 0, 0, 0.06);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-
-    transition: all 0.2s ease;
-}
-
-/* Hover só desktop */
-@media (hover: hover) {
-    .task-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
-    }
-}
-
-/* =========================
-   TASK RANK
-========================= */
-.task-rank {
-    min-width: 32px;
-    height: 32px;
-    border-radius: 50%;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: linear-gradient(135deg, #5c6bc0, #7986cb);
-    color: #fff;
-
-    font-weight: 600;
-    font-size: 12px;
-
-    flex-shrink: 0;
-}
-
-/* =========================
-   TASK CONTENT
-========================= */
-.task-content {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-}
-
-.task-title {
-    margin: 0;
-    font-size: 14px;
-    font-weight: 500;
-    color: #1f1f1f;
-
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.task-status {
-    font-size: 12px;
-    font-weight: 500;
-    color: #f57c00;
-}
-
-/* =========================
-   EMPTY STATE
-========================= */
 .empty-text {
-    text-align: center;
-    margin-top: 12px;
-    font-size: 14px;
-    opacity: 0.6;
-    font-style: italic;
+  text-align: center;
+  margin-top: 12px;
+  font-size: 14px;
+  opacity: 0.6;
+  font-style: italic;
 }
 
-/* =========================
-   MOBILE
-========================= */
 @media (max-width: 480px) {
-    .dashboard-container {
-        padding: 16px;
-    }
+  .dashboard-container {
+    padding: 16px 0;
+  }
 
-    .section {
-        margin-top: 28px;
-    }
-
-    .task-card {
-        padding: 12px;
-        gap: 10px;
-    }
-
-    .task-title {
-        font-size: 13px;
-    }
-
-    .task-status {
-        font-size: 11px;
-    }
-
-    .task-rank {
-        min-width: 28px;
-        height: 28px;
-        font-size: 11px;
-    }
+  .section {
+    margin-top: 24px;
+  }
 }
