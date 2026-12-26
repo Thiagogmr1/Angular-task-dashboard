@@ -1,60 +1,49 @@
-import { Component, ViewChild } from '@angular/core';
-import { RouterOutlet, RouterLink } from '@angular/router';
-import { MatSidenavModule, MatSidenav } from '@angular/material/sidenav';
-import { MatToolbarModule } from '@angular/material/toolbar';
-import { MatListModule } from '@angular/material/list';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { ChangeDetectionStrategy, Component, inject, viewChild } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { ThemeService } from '../../theme/service';
-import { AfterViewInit } from '@angular/core';
-import { LayoutModule } from '@angular/cdk/layout';
-import { HostListener } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { MatListModule } from '@angular/material/list';
+import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { map } from 'rxjs';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-layout',
   imports: [
-    CommonModule,
     RouterOutlet,
     RouterLink,
+    RouterLinkActive,
     MatSidenavModule,
     MatToolbarModule,
     MatListModule,
     MatButtonModule,
     MatIconModule,
-    LayoutModule,
-    RouterModule
   ],
   templateUrl: './layout.html',
   styleUrl: './layout.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LayoutComponent implements AfterViewInit {
+export class LayoutComponent {
+  private readonly breakpointObserver = inject(BreakpointObserver);
+  protected readonly theme = inject(ThemeService);
 
-  @ViewChild('sidenav') sidenav!: MatSidenav;
+  private readonly sidenav = viewChild<MatSidenav>('sidenav');
 
-  isMobile = window.innerWidth <= 768;
+  protected readonly isMobile = toSignal(
+    this.breakpointObserver.observe('(max-width: 768px)').pipe(map((result) => result.matches)),
+    { initialValue: false },
+  );
 
-  constructor(public theme: ThemeService) { } // 👈 FALTAVA ISSO
-
-  @HostListener('window:resize')
-  onResize() {
-    this.isMobile = window.innerWidth <= 768;
-  }
-
-  ngAfterViewInit() {
-    if (!this.isMobile) {
-      this.sidenav.open();
+  protected closeIfMobile(): void {
+    if (this.isMobile()) {
+      this.sidenav()?.close();
     }
   }
 
-  closeIfMobile() {
-    if (this.isMobile) {
-      this.sidenav.close();
-    }
-  }
-
-  toggleTheme() {
+  protected toggleTheme(): void {
     this.theme.toggleTheme();
   }
 }
