@@ -1,10 +1,9 @@
-<article class="task-card">
-  <div class="task-rank" aria-hidden="true">{{ rank() }}ª</div>
+<article class="task-row">
+  <span class="task-rank" aria-hidden="true">#{{ rank() }}</span>
 
-  <div class="task-content">
-    <p class="task-title">{{ task().title }}</p>
-    <span class="task-status">Pendente</span>
-  </div>
+  <p class="task-title">{{ task().title }}</p>
+
+  <span class="task-status">Pendente</span>
 
   <button
     mat-icon-button

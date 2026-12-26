@@ -1,10 +1,10 @@
 .dashboard-container {
-  max-width: 960px;
+  max-width: 1040px;
   margin: 0 auto;
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 20px;
 }
 
 .page-header {
@@ -13,28 +13,33 @@
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-}
 
-.header-text h2 {
-  margin: 0;
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--app-text);
-}
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--app-text);
+  }
 
-.header-text p {
-  margin: 4px 0 0;
-  font-size: 14px;
-  color: var(--app-text-muted);
+  p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--app-text-muted);
+  }
 }
 
 .cta-button {
-  background: var(--app-accent-gradient);
+  background-color: var(--app-accent);
   color: #ffffff;
   border-radius: var(--app-radius-sm);
-  font-weight: 600;
-  padding: 0 18px;
-  height: 40px;
+  font-size: 13px;
+  font-weight: 500;
+  height: 36px;
+  padding: 0 16px;
+
+  &:hover {
+    background-color: var(--app-accent-hover);
+  }
 }
 
 .stats-grid {
@@ -46,79 +51,50 @@
 .panel {
   background-color: var(--app-surface);
   border: 1px solid var(--app-border);
-  border-radius: var(--app-radius-lg);
-  padding: 22px 24px;
-  box-shadow: var(--app-shadow-sm);
+  border-radius: var(--app-radius-md);
+  overflow: hidden;
 }
 
-.progress-header {
+.panel-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--app-border);
+  background-color: var(--app-surface-subtle);
 
   h3 {
     margin: 0;
-    font-size: 16px;
-    font-weight: 700;
+    font-size: 13px;
+    font-weight: 600;
     color: var(--app-text);
   }
 }
 
-.progress-subtitle {
-  margin: 4px 0 0;
+.panel-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.progress-value {
   font-size: 13px;
-  color: var(--app-text-muted);
-}
-
-.progress-badge {
-  font-family: var(--app-font-display);
-  font-size: 22px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--app-accent);
-  line-height: 1;
-}
-
-.progress-container {
-  margin: 18px 0 12px;
+  font-variant-numeric: tabular-nums;
 }
 
 .progress-text {
+  margin: 0;
   font-size: 13px;
   color: var(--app-text-secondary);
+}
+
+.panel-link {
+  font-size: 12.5px;
   font-weight: 500;
-  margin: 0;
-}
-
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.section-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-
-  h3 {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--app-text);
-  }
-}
-
-.section-subtitle {
-  margin: 2px 0 0;
-  font-size: 13px;
-  color: var(--app-text-muted);
-}
-
-.section-link {
-  font-size: 13px;
-  font-weight: 600;
   color: var(--app-accent);
   text-decoration: none;
 
@@ -127,41 +103,18 @@
   }
 }
 
-.top-tasks-container {
-  display: grid;
-  gap: 12px;
-}
-
-.empty-card {
+.task-list {
   display: flex;
   flex-direction: column;
-  align-items: center;
+
+  app-pending-task-card + app-pending-task-card {
+    border-top: 1px solid var(--app-border);
+  }
+}
+
+.empty-state {
+  padding: 28px 16px;
   text-align: center;
-  gap: 6px;
-  padding: 36px 20px;
-  background-color: var(--app-surface);
-  border: 1px dashed var(--app-border-strong);
-  border-radius: var(--app-radius-lg);
-}
-
-.empty-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background-color: var(--app-success-soft);
-  color: var(--app-success);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 4px;
-}
-
-.empty-title {
-  margin: 0;
-  font-family: var(--app-font-display);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--app-text);
 }
 
 .empty-text {
@@ -170,12 +123,18 @@
   color: var(--app-text-muted);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
   .stats-grid {
     grid-template-columns: 1fr;
   }
 
-  .panel {
-    padding: 18px;
+  .cta-button {
+    width: 100%;
   }
 }

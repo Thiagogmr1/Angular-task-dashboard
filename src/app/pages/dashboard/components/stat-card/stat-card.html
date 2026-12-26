@@ -1,10 +1,8 @@
 <article class="stat-card" [class]="'tone-' + tone()">
-  <div class="stat-icon" aria-hidden="true">
-    <mat-icon>{{ icon() }}</mat-icon>
+  <div class="stat-header">
+    <span class="stat-label">{{ label() }}</span>
+    <mat-icon class="stat-icon" aria-hidden="true">{{ icon() }}</mat-icon>
   </div>
 
-  <div class="stat-body">
-    <span class="stat-label">{{ label() }}</span>
-    <strong class="stat-value">{{ value() }}</strong>
-  </div>
+  <strong class="stat-value">{{ value() }}</strong>
 </article>

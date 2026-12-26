@@ -1,54 +1,46 @@
 <div class="dashboard-container">
   <header class="page-header">
-    <div class="header-text">
+    <div>
       <h2>Dashboard</h2>
-      <p>Acompanhe seu progresso e suas próximas prioridades</p>
+      <p>Visão geral de tarefas e andamento</p>
     </div>
 
     <a mat-flat-button routerLink="/tasks" class="cta-button">
-      <mat-icon>add_task</mat-icon>
       Gerenciar tarefas
     </a>
   </header>
 
   <section class="stats-grid" aria-label="Resumo de tarefas">
     <app-stat-card label="Total de tarefas" [value]="total()" icon="assignment" tone="accent" />
-    <app-stat-card label="Concluídas" [value]="done()" icon="check_circle" tone="success" />
+    <app-stat-card label="Concluídas" [value]="done()" icon="check_circle_outline" tone="success" />
     <app-stat-card label="Pendentes" [value]="pending()" icon="schedule" tone="warning" />
   </section>
 
-  <section class="panel progress-panel">
-    <div class="progress-header">
-      <div>
-        <h3>Progresso geral</h3>
-        <p class="progress-subtitle">{{ progressStatus() }}</p>
-      </div>
-      <span class="progress-badge">{{ progress() }}%</span>
+  <section class="panel">
+    <div class="panel-header">
+      <h3>Progresso geral</h3>
+      <span class="progress-value">{{ progress() }}%</span>
     </div>
 
-    <div class="progress-container">
+    <div class="panel-body">
       <mat-progress-bar mode="determinate" [value]="progress()" />
+      <p class="progress-text">
+        {{ progress() }}% concluído ({{ done() }} de {{ total() }} tarefas)
+      </p>
     </div>
-
-    <p class="progress-text">
-      {{ progress() }}% concluído ({{ done() }} de {{ total() }} tarefas)
-    </p>
   </section>
 
-  <section class="section">
-    <div class="section-header">
-      <div>
-        <h3>Próximas tarefas</h3>
-        <p class="section-subtitle">Suas 3 próximas pendências em aberto</p>
-      </div>
+  <section class="panel">
+    <div class="panel-header">
+      <h3>Próximas tarefas pendentes</h3>
 
       @if (pending() > 3) {
-        <a routerLink="/tasks" class="section-link">Ver todas ({{ pending() }})</a>
+        <a routerLink="/tasks" class="panel-link">Ver todas ({{ pending() }})</a>
       }
     </div>
 
     @if (top3Pending().length > 0) {
-      <div class="top-tasks-container">
+      <div class="task-list">
         @for (task of top3Pending(); track task.id; let i = $index) {
           <app-pending-task-card
             [task]="task"
@@ -58,12 +50,8 @@
         }
       </div>
     } @else {
-      <div class="empty-card">
-        <div class="empty-icon" aria-hidden="true">
-          <mat-icon>celebration</mat-icon>
-        </div>
-        <p class="empty-title">Nenhuma tarefa pendente</p>
-        <p class="empty-text">Você está em dia com todas as suas atividades.</p>
+      <div class="empty-state">
+        <p class="empty-text">Nenhuma tarefa pendente no momento.</p>
       </div>
     }
   </section>
