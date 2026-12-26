@@ -6,63 +6,96 @@
     [mode]="isMobile() ? 'over' : 'side'"
     [opened]="!isMobile()"
   >
-    <header class="sidenav-header">
-      <div class="workspace">
-        <div class="workspace-icon" aria-hidden="true">T</div>
+    <div class="sidenav-inner">
+      <header class="sidenav-header">
+        <div class="workspace">
+          <div class="workspace-icon" aria-hidden="true">
+            <mat-icon>task_alt</mat-icon>
+          </div>
 
-        <div class="workspace-info">
-          <strong class="workspace-name">Task App</strong>
-          <small class="workspace-subtitle">Workspace</small>
+          <div class="workspace-info">
+            <strong class="workspace-name">TaskFlow</strong>
+            <small class="workspace-subtitle">Workspace</small>
+          </div>
         </div>
-      </div>
 
-      @if (isMobile()) {
-        <button
-          mat-icon-button
-          type="button"
-          aria-label="Fechar menu"
-          (click)="sidenav.close()"
-        >
-          <mat-icon>close</mat-icon>
-        </button>
-      }
-    </header>
+        @if (isMobile()) {
+          <button
+            mat-icon-button
+            type="button"
+            class="icon-btn"
+            aria-label="Fechar menu"
+            (click)="sidenav.close()"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+        }
+      </header>
 
-    <nav class="nav-section" aria-label="Navegação principal">
-      <span class="nav-group-title">Menu</span>
+      <nav class="nav-section" aria-label="Navegação principal">
+        <span class="nav-group-title">Menu</span>
 
-      <mat-nav-list>
-        <a
-          mat-list-item
-          routerLink="/dashboard"
-          routerLinkActive="active-link"
-          [routerLinkActiveOptions]="{ exact: true }"
-          (click)="closeIfMobile()"
-        >
-          <mat-icon matListItemIcon>dashboard</mat-icon>
-          <span matListItemTitle>Dashboard</span>
-        </a>
+        <ul class="nav-list">
+          <li>
+            <a
+              class="nav-item"
+              routerLink="/dashboard"
+              routerLinkActive="active-link"
+              [routerLinkActiveOptions]="{ exact: true }"
+              (click)="closeIfMobile()"
+            >
+              <mat-icon class="nav-icon">dashboard</mat-icon>
+              <span class="nav-label">Dashboard</span>
+            </a>
+          </li>
 
-        <a
-          mat-list-item
-          routerLink="/tasks"
-          routerLinkActive="active-link"
-          (click)="closeIfMobile()"
-        >
-          <mat-icon matListItemIcon>check_circle</mat-icon>
-          <span matListItemTitle>Tarefas</span>
-        </a>
-      </mat-nav-list>
-    </nav>
+          <li>
+            <a
+              class="nav-item"
+              routerLink="/tasks"
+              routerLinkActive="active-link"
+              (click)="closeIfMobile()"
+            >
+              <mat-icon class="nav-icon">check_circle</mat-icon>
+              <span class="nav-label">Tarefas</span>
+              @if (tasksService.pendingCount() > 0) {
+                <span class="nav-badge" aria-label="Tarefas pendentes">
+                  {{ tasksService.pendingCount() }}
+                </span>
+              }
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <footer class="sidenav-footer">
+        <div class="mini-progress-card">
+          <div class="mini-progress-header">
+            <span class="mini-progress-title">Progresso geral</span>
+            <strong class="mini-progress-value">{{ tasksService.progress() }}%</strong>
+          </div>
+          <div class="mini-progress-track" role="presentation">
+            <div
+              class="mini-progress-fill"
+              [style.width.%]="tasksService.progress()"
+            ></div>
+          </div>
+          <span class="mini-progress-caption">
+            {{ tasksService.completedCount() }} de {{ tasksService.totalCount() }} concluídas
+          </span>
+        </div>
+      </footer>
+    </div>
   </mat-sidenav>
 
   <!-- CONTENT -->
-  <mat-sidenav-content>
+  <mat-sidenav-content class="main-shell">
     <mat-toolbar class="toolbar">
       @if (isMobile()) {
         <button
           mat-icon-button
           type="button"
+          class="icon-btn"
           aria-label="Abrir menu"
           (click)="sidenav.toggle()"
         >
@@ -70,13 +103,17 @@
         </button>
       }
 
-      <h1 class="title">Task Dashboard</h1>
+      <div class="toolbar-brand">
+        <h1 class="title">Task Dashboard</h1>
+      </div>
 
       <span class="spacer"></span>
 
       <button
         mat-icon-button
         type="button"
+        class="theme-toggle"
+        [matTooltip]="theme.isDarkMode() ? 'Alternar para tema claro' : 'Alternar para tema escuro'"
         [attr.aria-label]="theme.isDarkMode() ? 'Ativar tema claro' : 'Ativar tema escuro'"
         (click)="toggleTheme()"
       >
