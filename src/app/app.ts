@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { LayoutComponent } from './shared/layout/layout';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
   imports: [LayoutComponent],
-  template: `<app-layout></app-layout>`
+  template: `<app-layout />`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class App { }
+export class App {}
