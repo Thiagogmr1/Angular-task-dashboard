@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
 import { TaskFilter } from '../../models/task.model';
 import { TasksService } from '../../services/tasks.service';
 import { TaskFiltersComponent } from './components/task-filters/task-filters';
@@ -8,7 +7,7 @@ import { TaskItemComponent } from './components/task-item/task-item';
 
 @Component({
   selector: 'app-tasks',
-  imports: [MatIconModule, TaskFormComponent, TaskFiltersComponent, TaskItemComponent],
+  imports: [TaskFormComponent, TaskFiltersComponent, TaskItemComponent],
   templateUrl: './tasks.html',
   styleUrl: './tasks.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

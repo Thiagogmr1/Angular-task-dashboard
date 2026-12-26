@@ -1,38 +1,38 @@
 .filters {
-  display: inline-flex;
-  flex-wrap: wrap;
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   gap: 4px;
-  padding: 4px;
-  background-color: var(--app-surface-subtle);
-  border: 1px solid var(--app-border);
-  border-radius: var(--app-radius-md);
+  border-bottom: 1px solid var(--app-border);
 }
 
 .filter-button {
   appearance: none;
   border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
   background: transparent;
   color: var(--app-text-secondary);
   font-family: var(--app-font-sans);
   font-size: 13px;
   font-weight: 500;
-  padding: 7px 14px;
-  border-radius: var(--app-radius-sm);
+  padding: 8px 14px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 120ms ease, border-color 120ms ease;
 
   &:hover {
     color: var(--app-text);
   }
 
   &.active {
-    background-color: var(--app-surface);
     color: var(--app-accent);
+    border-bottom-color: var(--app-accent);
     font-weight: 600;
-    box-shadow: var(--app-shadow-sm);
 
     .filter-count {
       background-color: var(--app-accent-soft);
@@ -43,13 +43,14 @@
 
 .filter-count {
   min-width: 20px;
-  height: 20px;
+  height: 18px;
   padding: 0 6px;
-  border-radius: var(--app-radius-pill);
-  background-color: var(--app-border);
-  color: var(--app-text-secondary);
+  border-radius: var(--app-radius-xs);
+  background-color: var(--app-surface-hover);
+  color: var(--app-text-muted);
   font-size: 11px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   display: inline-flex;
   align-items: center;
   justify-content: center;

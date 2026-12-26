@@ -1,5 +1,5 @@
 .tasks-container {
-  max-width: 960px;
+  max-width: 1040px;
   margin: 0 auto;
   width: 100%;
   display: flex;
@@ -9,85 +9,66 @@
 
 .page-header {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
 
   h2 {
     margin: 0;
-    font-size: 26px;
-    font-weight: 700;
+    font-size: 20px;
+    font-weight: 600;
     color: var(--app-text);
   }
 
   p {
-    margin: 4px 0 0;
-    font-size: 14px;
+    margin: 2px 0 0;
+    font-size: 13px;
     color: var(--app-text-muted);
   }
 }
 
-.summary-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: var(--app-radius-pill);
-  background-color: var(--app-surface);
-  border: 1px solid var(--app-border);
-  color: var(--app-text-secondary);
+.summary-text {
   font-size: 13px;
-  font-weight: 600;
-  box-shadow: var(--app-shadow-sm);
-
-  mat-icon {
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
-    color: var(--app-accent);
-  }
+  font-weight: 500;
+  color: var(--app-text-secondary);
+  font-variant-numeric: tabular-nums;
 }
 
-.toolbar-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
+.tasks-panel {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  overflow: hidden;
+}
+
+.panel-filters {
+  padding: 4px 16px 0;
+  background-color: var(--app-surface-subtle);
+}
+
+@media (max-width: 480px) {
+  .panel-filters {
+    padding: 4px 8px 0;
+  }
 }
 
 .task-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+
+  app-task-item + app-task-item {
+    border-top: 1px solid var(--app-border);
+  }
 }
 
 .empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  padding: 32px 16px;
   text-align: center;
-  gap: 8px;
-  padding: 40px 20px;
-  background-color: var(--app-surface);
-  border: 1px dashed var(--app-border-strong);
-  border-radius: var(--app-radius-lg);
-}
-
-.empty-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background-color: var(--app-surface-subtle);
-  color: var(--app-text-muted);
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .empty-text {
   margin: 0;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--app-text-muted);
 }
