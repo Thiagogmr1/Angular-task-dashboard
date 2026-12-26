@@ -1,23 +1,33 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TasksService } from '../../services/tasks.service';
 import { Dashboard } from './dashboard';
 
 describe('Dashboard', () => {
-  let component: Dashboard;
   let fixture: ComponentFixture<Dashboard>;
+  let tasksService: TasksService;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [Dashboard]
-    })
-    .compileComponents();
+    localStorage.clear();
 
+    await TestBed.configureTestingModule({
+      imports: [Dashboard],
+    }).compileComponents();
+
+    tasksService = TestBed.inject(TasksService);
     fixture = TestBed.createComponent(Dashboard);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('should reactively update progress when a task is toggled', () => {
+    const firstTask = tasksService.tasks()[0];
+    tasksService.toggleTask(firstTask.id);
+    fixture.detectChanges();
+
+    const progressText = fixture.nativeElement.querySelector('.progress-text')?.textContent;
+    expect(progressText).toContain('33% concluído (1 de 3 tarefas)');
   });
 });
